@@ -22,7 +22,7 @@ MockMonkey 是一款运行在浏览器端的 Tampermonkey 用户脚本，无需�
 - ⚙️ **响应控制** - 可配置延迟、状态码
 - 🌍 **国际化** - 支持中英文界面切换
 
-## 快速预览
+## 快速演示
 
 https://github.com/user-attachments/assets/05e7731b-b686-4bdc-9c71-835076ae51c4
 
