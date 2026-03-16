@@ -24,7 +24,9 @@ MockMonkey 是一款运行在浏览器端的 Tampermonkey 用户脚本，无需�
 
 ## 快速预览
 
-<!-- TODO: 添加面板截图 -->
+<p align="center">
+  <video src="https://github.com/user-attachments/assets/05e7731b-b686-4bdc-9c71-835076ae51c4" width="600" controls></video>
+</p>
 
 ### 适用场景
 
@@ -33,33 +35,6 @@ MockMonkey 是一款运行在浏览器端的 Tampermonkey 用户脚本，无需�
 - 🧪 **功能测试** - 测试各种边界情况和错误处理
 - 📊 **数据演示** - 在演示环境中展示特定数据
 - 🔧 **接口调试** - 查看实时网络请求，分析问题
-
-## 安装
-
-### 1. 安装 Tampermonkey
-
-首先需要在浏览器中安装 Tampermonkey 扩展：
-
-- [Chrome / Edge](https://chrome.google.com/webstore/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo)
-- [Firefox](https://addons.mozilla.org/zh-CN/firefox/addon/tampermonkey/)
-- [Safari](https://apps.apple.com/cn/app/tampermonkey/id1482490089)
-
-### 2. 安装脚本
-
-- 从 [Greasy Fork](https://greasyfork.org/zh-CN/scripts/) 搜索并安装 MockMonkey
-- 或从 [GitHub Releases](../../releases) 下载最新的 `.user.js` 文件
-
-### 3. 开始使用
-
-安装成功后，页面右下角会出现 MockMonkey 的悬浮按钮，点击即可打开管理面板。
-
-## 快速开始
-
-添加第一个 Mock 规则只需三步：
-
-1. **打开面板** - 点击右下角的悬浮按钮
-2. **添加规则** - 在"添加"标签页填写 URL 和响应数据
-3. **保存生效** - 点击保存，规则立即生效
 
 ## 下一步
 
