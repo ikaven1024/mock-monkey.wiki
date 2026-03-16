@@ -24,9 +24,7 @@ MockMonkey 是一款运行在浏览器端的 Tampermonkey 用户脚本，无需�
 
 ## 快速预览
 
-<p align="center">
-  <video src="https://github.com/user-attachments/assets/05e7731b-b686-4bdc-9c71-835076ae51c4" width="600" controls></video>
-</p>
+https://github.com/user-attachments/assets/05e7731b-b686-4bdc-9c71-835076ae51c4
 
 ### 适用场景
 
