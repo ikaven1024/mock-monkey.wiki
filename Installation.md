@@ -36,7 +36,7 @@ Tampermonkey 是一款流行的用户脚本管理器，支持主流浏览器。
 
 #### 方式一：从 Greasy Fork 安装（推荐）
 
-1. 访问 [MockMonkey - Greasy Fork](https://greasyfork.org/zh-CN/scripts/)
+1. 访问 [MockMonkey - Greasy Fork](https://greasyfork.org/zh-CN/scripts/569271-mock-monkey)
 2. 点击"安装此脚本"按钮
 3. 在弹出的 Tampermonkey 安装确认框中点击"安装"
 
@@ -44,7 +44,7 @@ Tampermonkey 是一款流行的用户脚本管理器，支持主流浏览器。
 
 #### 方式二：从 GitHub 安装
 
-1. 访问 [GitHub Releases](../../releases) 页面
+1. 访问 [GitHub Releases](https://github.com/ikaven1024/mock-monkey/releases) 页面
 2. 下载最新的 `mock-monkey.user.js` 文件
 3. 打开 Tampermonkey 管理面板
 4. 点击 "+" 号创建新脚本
@@ -57,7 +57,7 @@ Tampermonkey 是一款流行的用户脚本管理器，支持主流浏览器。
 2. 查看页面右下角是否出现 MockMonkey 的悬浮按钮
 3. 点击按钮，应该能看到管理面板
 
-<!-- TODO: 添加悬浮按钮和面板截图 -->
+<img width="687" height="457" alt="image" src="https://github.com/user-attachments/assets/2f7e030f-b74b-4da8-a6b7-5ed403c80546" />
 
 ## 更新脚本
 
@@ -91,6 +91,8 @@ A: 请检查：
 - MockMonkey 脚本是否已启用
 - 刷新页面确保脚本已加载
 - 检查浏览器控制台是否有错误信息
+- 浏览器“管理扩展程序”中打开在“开发者模式”
+- 浏览器“管理扩展程序” -> "Tampermonkey" -> "详情"中打开在“允许运行用户脚本”
 
 ### Q: 脚本在某个网站不生效？
 
