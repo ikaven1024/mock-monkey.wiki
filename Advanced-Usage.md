@@ -156,7 +156,7 @@ https://api.example.com/posts/:postId/comments/:commentId
 }
 ```
 
-> **注意**：如果直接写 `@params.id.png`，会被解析为 Mock.js 的 `@png` 占位符，而不是拼接后缀。因此需要使用 `@{params.id}` 语法明确参数引用的边界。
+> **注意**：如果直接写 `@ctx.params.id.png`，会被解析为 Mock.js 的 `@png` 占位符，而不是拼接后缀。因此需要使用 `@{ctx.params.id}` 语法明确参数引用的边界。
 
 ### 路径参数 + Mock.js
 
@@ -496,7 +496,7 @@ mockMonkey.add('/api/user', { name: 'Mock' }, { delay });
 
 ### 技巧 3：关联数据
 
-使用 `@params` 模拟数据关联：
+使用 `@ctx.params` 模拟数据关联：
 
 **规则 URL**：`https://api.example.com/users/:userId/orders`
 
@@ -504,10 +504,10 @@ mockMonkey.add('/api/user', { name: 'Mock' }, { delay });
 
 ```json
 {
-  "userId": "@params.userId",
+  "userId": "@ctx.params.userId",
   "orders|5": [{
     "id|+1": 1,
-    "userId": "@params.userId",
+    "userId": "@ctx.params.userId",
     "productName": "@ctitle(5, 15)",
     "price": "@float(10, 1000, 2, 2)",
     "status|1": ["pending", "paid", "shipped"]

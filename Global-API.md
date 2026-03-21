@@ -234,7 +234,7 @@ const rules = [
   {
     // 使用带参数 URL 匹配
     pattern: 'https://api.example.com/api/orders/:id',
-    response: { code: 0, data: { id: '@params.id', status: 'pending' } }
+    response: { code: 0, data: { id: '@ctx.params.id', status: 'pending' } }
   }
 ];
 

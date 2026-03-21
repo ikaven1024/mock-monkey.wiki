@@ -91,7 +91,7 @@ MockMonkey 支持规则的批量导入导出，方便规则备份和团队协作
       "id": "rule-1",
       "pattern": "/\\/api\\/user\\/\\d+/",
       "response": {
-        "id": "@params.id",
+        "id": "@ctx.params.id",
         "name": "@cname"
       },
       "options": {

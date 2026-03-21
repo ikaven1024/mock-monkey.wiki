@@ -66,11 +66,11 @@ MockMonkey 支持以下 URL 匹配方式：
    https://api.example.com/user/:id
    ```
 
-   在响应中可以使用 `@params.参数名` 引用：
+   在响应中可以使用 `@ctx.params.参数名` 引用：
    ```json
    {
-     "userId": "@params.id",
-     "name": "User @params.id"
+     "userId": "@ctx.params.id",
+     "name": "User @ctx.params.id"
    }
    ```
 
@@ -118,7 +118,7 @@ MockMonkey 内置了 Mock.js，你可以使用占位符生成随机数据：
     "id|+1": 1,
     "name": "@name",
     "email": "@email",
-    "phone": /^1[3-9]\d{9}$/,
+    "phone": "@phone",
     "address": "@city(true)",
     "createTime": "@datetime"
   }
@@ -175,7 +175,7 @@ A: 不会。所有规则都保存在 localStorage 中，刷新页面、关闭浏
 
 ### Q: 如何匹配动态 URL？
 
-A: 使用带参数 URL 匹配，例如 `https://api.example.com/user/:id` 可以匹配 `/user/123`、`/user/456` 等，并在响应中通过 `@params.id` 引用该参数值。
+A: 使用带参数 URL 匹配，例如 `https://api.example.com/user/:id` 可以匹配 `/user/123`、`/user/456` 等，并在响应中通过 `@ctx.params.id` 引用该参数值。
 
 ### Q: 可以同时启用多条规则吗？
 

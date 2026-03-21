@@ -57,7 +57,7 @@ console.log(mockMonkey.version); // 查看版本号
 
 2. **检查 URL 匹配**
    - 确认请求 URL 与规则中的 URL 匹配
-   - 如果使用带参数 URL（如 `/api/user/@id`），检查参数名称是否正确
+   - 如果使用带参数 URL（如 `/api/user/:id`），检查参数名称是否正确
 
 3. **查看网络请求**
    - 切换到"网络"标签页
@@ -76,12 +76,12 @@ console.log(mockMonkey.version); // 查看版本号
 https://api.example.com/user/:id
 ```
 
-在响应中可以使用 `@params.id` 引用该参数：
+在响应中可以使用 `@ctx.params.id` 引用该参数：
 
 ```json
 {
-  "userId": "@params.id",
-  "name": "User @params.id"
+  "userId": "@ctx.params.id",
+  "name": "User @ctx.params.id"
 }
 ```
 
@@ -244,7 +244,7 @@ https://api.example.com/user/:id
 
 ### Q: 如何使用路径参数？
 
-**方法**：使用带参数 URL 配合 `@params.xxx` 语法
+**方法**：使用带参数 URL 配合 `@ctx.params.xxx` 语法
 
 规则 URL：`https://api.example.com/api/user/:id`
 
@@ -252,8 +252,8 @@ https://api.example.com/user/:id
 
 ```json
 {
-  "userId": "@params.id",
-  "userName": "User @params.id"
+  "userId": "@ctx.params.id",
+  "userName": "User @ctx.params.id"
 }
 ```
 
