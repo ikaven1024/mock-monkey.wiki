@@ -479,7 +479,7 @@ mockMonkey.add('/api/list', {
 ```javascript
 // 根据路径参数返回用户信息
 mockMonkey.addMethod('userById', `
-  const id = context.params.id;
+  const id = ctx.params.id;
   return {
     id: parseInt(id),
     name: 'User ' + id,
@@ -495,11 +495,11 @@ mockMonkey.add('https://api.example.com/users/:id', {
 ```
 
 **上下文变量**：
-- `context.url` - 请求的完整 URL
-- `context.method` - 请求方法（GET、POST 等）
-- `context.body` - 请求体
-- `context.params` - 从 URL 中提取的路径参数
-- `context.Mock` - Mock.js 实例，用于生成随机数据（包含 `mock` 方法和 `Random` 对象）
+- `ctx.url` - 请求的完整 URL
+- `ctx.method` - 请求方法（GET、POST 等）
+- `ctx.body` - 请求体
+- `ctx.params` - 从 URL 中提取的路径参数
+- `ctx.Mock` - Mock.js 实例，用于生成随机数据（包含 `mock` 方法和 `Random` 对象）
 
 ### 复杂逻辑示例
 
@@ -507,7 +507,7 @@ mockMonkey.add('https://api.example.com/users/:id', {
 
 ```javascript
 mockMonkey.addMethod('conditionalUser', `
-  const id = context.params.id;
+  const id = ctx.params.id;
   if (id === '1') {
     return { id: 1, name: 'Admin', role: 'admin' };
   }
@@ -519,7 +519,7 @@ mockMonkey.addMethod('conditionalUser', `
 
 ```javascript
 mockMonkey.addMethod('generateUsers', `
-  const count = parseInt(context.params.count) || 10;
+  const count = parseInt(ctx.params.count) || 10;
   const users = [];
   for (let i = 1; i <= count; i++) {
     users.push({
@@ -539,9 +539,9 @@ mockMonkey.addMethod('generateUsers', `
 方法返回的对象**不会**再次被处理，因此不能在返回值中使用 Mock.js 占位符或其他方法引用。如需动态数据，请在方法内部使用 Mock.js：
 
 ```javascript
-// ✅ 正确：使用 context.Mock
+// ✅ 正确：使用 ctx.Mock
 mockMonkey.addMethod('getRandomUser', `
-  return context.Mock.mock({
+  return ctx.Mock.mock({
     id: '@natural(1, 1000)',
     name: '@name',
     email: '@email',
@@ -588,8 +588,8 @@ mockMonkey.addMethod('methodA', `
 // ✅ 正确：返回完整对象
 mockMonkey.addMethod('getUserWithAddress', `
   return {
-    user: context.Mock.mock({ id: '@natural(1, 1000)', name: '@name' }),
-    address: context.Mock.mock({ city: '@city', country: '@country' })
+    user: ctx.Mock.mock({ id: '@natural(1, 1000)', name: '@name' }),
+    address: ctx.Mock.mock({ city: '@city', country: '@country' })
   };
 `);
 ```
