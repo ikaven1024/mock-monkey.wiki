@@ -417,7 +417,7 @@ mockMonkey.addMethod('getBaseResponse', `
 
 // 使用展开语法
 mockMonkey.add('/api/data', {
-  '@{...getBaseResponse}': true,
+  '@{...getBaseResponse}': true,  // `true` 只是占位符，可以是任意值
   data: {
     items: [1, 2, 3],
     total: 3
@@ -440,7 +440,7 @@ mockMonkey.add('/api/data', {
 }
 ```
 
-> **注意**：展开语法中的 `true` 只是一个占位值，可以是任何值（`false`、`1`、`null` 等），代码只检查键是否匹配模式。
+> **注意**：`@{...functionName}` 语法中的 `true` 只是一个占位符。JSON 要求键必须有值，所以可以使用任意值（`true`、`false`、`1`、`null` 等）——代码只检查键是否匹配模式。
 
 ### 多个方法展开
 
