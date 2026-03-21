@@ -531,6 +531,70 @@ mockMonkey.addMethod('generateUsers', `
 `);
 ```
 
+### 最佳实践
+
+**在方法内部使用 Mock.js**
+
+方法返回的对象**不会**再次被处理，因此不能在返回值中使用 Mock.js 占位符或其他方法引用。如需动态数据，请在方法内部使用 Mock.js：
+
+```javascript
+// ✅ 正确：在方法内部使用 Mock.js
+mockMonkey.addMethod('getRandomUser', `
+  const Mock = window.Mock;
+  return Mock.mock({
+    id: '@natural(1, 1000)',
+    name: '@name',
+    email: '@email',
+    address: {
+      city: '@city',
+      country: '@country'
+    }
+  });
+`);
+
+// ❌ 错误：返回值中的占位符不会被处理
+mockMonkey.addMethod('getWrongUser', `
+  return {
+    id: '@natural(1, 1000)',  // 不会被处理
+    name: '@name'              // 不会被处理
+  };
+`);
+```
+
+**避免方法间的循环引用**
+
+由于方法返回值不会再次处理，也不支持方法间的嵌套调用：
+
+```javascript
+// ❌ 不支持：方法引用其他方法
+mockMonkey.addMethod('methodA', `
+  return { user: '@methodB' };  // methodB 不会被调用
+`);
+
+// ✅ 正确：直接在方法内处理逻辑
+mockMonkey.addMethod('methodA', `
+  // 直接处理或调用其他逻辑
+  return {
+    user: { id: 1, name: 'Alice' }
+  };
+`);
+```
+
+**返回完整对象**
+
+方法应该返回最终的数据结构，而不是包含占位符的中间数据：
+
+```javascript
+// ✅ 正确：返回完整对象
+mockMonkey.addMethod('getUserWithAddress', `
+  const Mock = window.Mock;
+  return {
+    user: Mock.mock({ id: '@natural(1, 1000)', name: '@name' }),
+    address: Mock.mock({ city: '@city', country: '@country' })
+  };
+`);
+```
+
 ### 方法管理
 
 ```javascript
