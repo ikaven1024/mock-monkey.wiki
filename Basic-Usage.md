@@ -79,6 +79,39 @@ https://api.example.com/user/:id
 | `@boolean(ctx.params.id)` | 返回布尔值 |
 | `@ctx.params.id` | 返回字符串 |
 
+**查询参数支持**：
+
+MockMonkey 不仅支持路径参数，还自动提取 URL 中的查询参数。两者都通过 `ctx.params` 访问：
+
+```json
+{
+  "page": "@number(ctx.params.page)",
+  "limit": "@number(ctx.params.limit)",
+  "filter": "@ctx.params.filter"
+}
+```
+
+对于请求 `/api/users?page=1&limit=20&filter=active`：
+- `ctx.params` = `{ page: "1", limit: "20", filter: "active" }`
+- 返回 `{ "page": 1, "limit": 20, "filter": "active" }`
+
+**路径参数 + 查询参数**：
+
+可以同时使用路径参数和查询参数：
+
+```json
+{
+  "userId": "@number(ctx.params.id)",
+  "page": "@number(ctx.params.page)"
+}
+```
+
+对于请求 `/api/users/123?page=2`：
+- `ctx.params` = `{ id: "123", page: "2" }`
+- 返回 `{ "userId": 123, "page": 2 }`
+
+> **注意**：当路径参数和查询参数名称相同时，**查询参数优先**。
+
 **正则表达式匹配**（已弃用）：
 
 > ⚠️ **不推荐**：正则匹配已弃用，请使用带参数 URL 代替。

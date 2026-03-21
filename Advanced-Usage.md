@@ -172,6 +172,195 @@ https://api.example.com/posts/:postId/comments/:commentId
 }
 ```
 
+## 路径参数与查询参数
+
+MockMonkey 同时支持从 URL 中提取**路径参数**和**查询参数**，两者都会合并到 `ctx.params` 对象中。
+
+### 参数合并规则
+
+当 URL 同时包含路径参数和查询参数时：
+
+**规则 URL**：
+
+```
+https://api.example.com/users/:id
+```
+
+**响应数据**：
+
+```json
+{
+  "userId": "@number(ctx.params.id)",
+  "page": "@number(ctx.params.page)",
+  "pageSize": "@number(ctx.params.pageSize)",
+  "message": "User @ctx.params.id on page @ctx.params.page"
+}
+```
+
+**请求示例**：
+
+```
+GET /api/users/123?page=2&pageSize=10
+```
+
+**ctx.params 内容**：
+
+```javascript
+{
+  id: "123",
+  page: "2",
+  pageSize: "10"
+}
+```
+
+**返回结果**：
+
+```json
+{
+  "userId": 123,
+  "page": 2,
+  "pageSize": 10,
+  "message": "User 123 on page 2"
+}
+```
+
+### 仅使用查询参数
+
+即使规则 URL 没有定义路径参数，也可以使用查询参数：
+
+**规则 URL**：
+
+```
+https://api.example.com/users
+```
+
+**响应数据**：
+
+```json
+{
+  "page": "@number(ctx.params.page)",
+  "limit": "@number(ctx.params.limit)",
+  "filter": "@ctx.params.filter"
+}
+```
+
+**请求示例**：
+
+```
+GET /api/users?page=1&limit=20&filter=active
+```
+
+**返回结果**：
+
+```json
+{
+  "page": 1,
+  "limit": 20,
+  "filter": "active"
+}
+```
+
+### 参数优先级
+
+当路径参数和查询参数具有**相同名称**时，**查询参数优先**：
+
+**规则 URL**：
+
+```
+https://api.example.com/items/:id
+```
+
+**响应数据**：
+
+```json
+{
+  "itemId": "@ctx.params.id"
+}
+```
+
+**请求示例**：
+
+```
+GET /api/items/123?id=999
+```
+
+**ctx.params 内容**：
+
+```javascript
+{
+  id: "999"  // 查询参数覆盖路径参数
+}
+```
+
+**返回结果**：
+
+```json
+{
+  "itemId": "999"
+}
+```
+
+> **提示**：这个特性可以用于测试，通过查询参数临时覆盖路径参数的值。
+
+### 复杂查询参数示例
+
+**规则 URL**：
+
+```
+https://api.example.com/posts/:postId/comments
+```
+
+**响应数据**：
+
+```json
+{
+  "postId": "@number(ctx.params.postId)",
+  "page": "@number(ctx.params.page)",
+  "limit": "@number(ctx.params.limit)",
+  "sort": "@ctx.params.sort",
+  "comments|10": [
+    {
+      "id|+1": 1,
+      "postId": "@number(ctx.params.postId)",
+      "content": "@ctitle(10, 50)"
+    }
+  ]
+}
+```
+
+**请求示例**：
+
+```
+GET /api/posts/42/comments?page=1&limit=10&sort=latest
+```
+
+**返回结果**：
+
+```json
+{
+  "postId": 42,
+  "page": 1,
+  "limit": 10,
+  "sort": "latest",
+  "comments": [
+    { "id": 1, "postId": 42, "content": "..." },
+    { "id": 2, "postId": 42, "content": "..." },
+    // ... 更多评论
+  ]
+}
+```
+
+### 查询参数验证
+
+虽然 MockMonkey 会自动提取查询参数，但参数值始终是**字符串类型**。使用类型转换语法来获取正确的类型：
+
+```json
+{
+  "page": "@number(ctx.params.page)",
+  "enabled": "@boolean(ctx.params.enabled)"
+}
+```
+
 ## 正则表达式匹配（已弃用）
 
 > ⚠️ **已弃用**：正则表达式匹配已不推荐使用，请改用[带参数 URL 匹配](#带参数-url-匹配推荐)。
