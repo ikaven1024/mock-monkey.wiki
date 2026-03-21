@@ -336,6 +336,214 @@ console.log(mockMonkey.manager.findMatch('/api/user'));
 mockMonkey.manager.rules.forEach(rule => rule.enabled = false);
 ```
 
+## 自定义方法（Alpha）
+
+自定义方法允许你编写 JavaScript 函数来生成动态的 Mock 响应数据。
+
+### 基本语法
+
+**通过控制台添加方法**：
+
+```javascript
+// 添加返回简单值的方法
+mockMonkey.addMethod('getTimestamp', 'return Date.now();');
+
+// 添加返回对象的方法
+mockMonkey.addMethod('getUser', 'return { id: 1, name: "Alice" };');
+```
+
+**在响应中使用方法**：
+
+```javascript
+// 方式 1：简单引用 @functionName
+mockMonkey.add('/api/time', { timestamp: '@getTimestamp' });
+
+// 方式 2：对象嵌入 @{...functionName}
+mockMonkey.add('/api/user', { user: '@{...getUser}' });
+```
+
+### 对象嵌入语法
+
+使用 `@{...functionName}` 将方法返回的对象嵌入到响应中：
+
+```javascript
+// 定义返回对象的方法
+mockMonkey.addMethod('getUserProfile', `
+  return {
+    id: 1,
+    name: 'Alice',
+    email: 'alice@example.com',
+    avatar: 'https://example.com/avatar.png'
+  };
+`);
+
+// 在响应中嵌入
+mockMonkey.add('/api/profile', {
+  code: 200,
+  user: '@{...getUserProfile}',
+  timestamp: 123456
+});
+```
+
+**返回结果**：
+
+```json
+{
+  "code": 200,
+  "user": {
+    "id": 1,
+    "name": "Alice",
+    "email": "alice@example.com",
+    "avatar": "https://example.com/avatar.png"
+  },
+  "timestamp": 123456
+}
+```
+
+### 对象展开语法
+
+使用 `@{...functionName}` 作为对象键时，方法返回的对象会展开合并到当前对象中：
+
+```javascript
+// 定义基础响应方法
+mockMonkey.addMethod('getBaseResponse', `
+  return {
+    status: 'success',
+    code: 0,
+    message: 'OK',
+    version: '1.0.0'
+  };
+`);
+
+// 使用展开语法
+mockMonkey.add('/api/data', {
+  '@{...getBaseResponse}': true,
+  data: {
+    items: [1, 2, 3],
+    total: 3
+  }
+});
+```
+
+**返回结果**：
+
+```json
+{
+  "status": "success",
+  "code": 0,
+  "message": "OK",
+  "version": "1.0.0",
+  "data": {
+    "items": [1, 2, 3],
+    "total": 3
+  }
+}
+```
+
+> **注意**：展开语法中的 `true` 只是一个占位值，可以是任何值（`false`、`1`、`null` 等），代码只检查键是否匹配模式。
+
+### 多个方法展开
+
+可以同时展开多个方法返回的对象：
+
+```javascript
+mockMonkey.addMethod('getMetadata', `
+  return { timestamp: Date.now(), requestId: 'req-123' };
+`);
+
+mockMonkey.addMethod('getData', `
+  return { items: [1, 2, 3], total: 3 };
+`);
+
+mockMonkey.add('/api/list', {
+  '@{...getMetadata}': true,
+  '@{...getData}': true
+});
+```
+
+**返回结果**：
+
+```json
+{
+  "timestamp": 1712345678901,
+  "requestId": "req-123",
+  "items": [1, 2, 3],
+  "total": 3
+}
+```
+
+### 访问请求上下文
+
+自定义方法可以访问请求的上下文信息：
+
+```javascript
+// 根据路径参数返回用户信息
+mockMonkey.addMethod('userById', `
+  const id = context.params.id;
+  return {
+    id: parseInt(id),
+    name: 'User ' + id,
+    email: 'user' + id + '@example.com'
+  };
+`);
+
+// 规则 URL: https://api.example.com/users/:id
+mockMonkey.add('https://api.example.com/users/:id', {
+  code: 200,
+  data: '@{...userById}'
+});
+```
+
+**上下文变量**：
+- `context.url` - 请求的完整 URL
+- `context.method` - 请求方法（GET、POST 等）
+- `context.body` - 请求体
+- `context.params` - 从 URL 中提取的路径参数
+
+### 复杂逻辑示例
+
+**条件返回**：
+
+```javascript
+mockMonkey.addMethod('conditionalUser', `
+  const id = context.params.id;
+  if (id === '1') {
+    return { id: 1, name: 'Admin', role: 'admin' };
+  }
+  return { id: parseInt(id), name: 'User ' + id, role: 'user' };
+`);
+```
+
+**数组生成**：
+
+```javascript
+mockMonkey.addMethod('generateUsers', `
+  const count = parseInt(context.params.count) || 10;
+  const users = [];
+  for (let i = 1; i <= count; i++) {
+    users.push({
+      id: i,
+      name: 'User ' + i,
+      email: 'user' + i + '@example.com'
+    });
+  }
+  return { users, total: count };
+`);
+```
+
+### 方法管理
+
+```javascript
+// 列出所有方法
+mockMonkey.listMethods();
+
+// 删除方法
+mockMonkey.removeMethod('methodName');
+
+// 启用/禁用方法
+// 在界面中点击方法卡片的状态图标即可
+```
+
 ## 下一步
 
 - [全局 API](Global-API) - 控制台 API 参考
