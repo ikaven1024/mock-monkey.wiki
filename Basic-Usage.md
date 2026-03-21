@@ -52,12 +52,12 @@ https://api.example.com/user/info
 https://api.example.com/user/:id
 ```
 
-使用 `:参数名` 语法，可以在响应中通过 `@params.参数名` 引用该参数：
+使用 `:参数名` 语法，可以在响应中通过 `@ctx.params.参数名` 引用该参数：
 
 ```json
 {
-  "id": "@params.id",
-  "name": "User @params.id"
+  "id": "@number(ctx.params.id)",
+  "name": "User @ctx.params.id"
 }
 ```
 
@@ -65,10 +65,19 @@ https://api.example.com/user/:id
 
 ```json
 {
-  "id": "123",
+  "id": 123,
   "name": "User 123"
 }
 ```
+
+**类型转换语法**：
+
+| 语法 | 效果 |
+|------|------|
+| `@number(ctx.params.id)` | 返回数字 |
+| `@string(ctx.params.id)` | 返回字符串（默认） |
+| `@boolean(ctx.params.id)` | 返回布尔值 |
+| `@ctx.params.id` | 返回字符串 |
 
 **正则表达式匹配**（已弃用）：
 

@@ -14,12 +14,30 @@
 https://api.example.com/user/:id
 ```
 
-在响应数据中使用 `@params.参数名` 引用：
+在响应数据中使用 `@ctx.params.参数名` 引用：
 
 ```json
 {
-  "userId": "@params.id",
-  "name": "User @params.id"
+  "userId": "@ctx.params.id",
+  "name": "User @ctx.params.id"
+}
+```
+
+### 类型转换
+
+默认情况下，`@ctx.params.xxx` 返回字符串。如需其他类型，使用类型转换语法：
+
+| 语法 | 效果 |
+|------|------|
+| `@number(ctx.params.id)` | 转换为数字 |
+| `@string(ctx.params.id)` | 转换为字符串（默认） |
+| `@boolean(ctx.params.id)` | 转换为布尔值 |
+
+```json
+{
+  "id": "@number(ctx.params.id)",        // 返回数字：123
+  "idStr": "@ctx.params.id",             // 返回字符串："123"
+  "flag": "@boolean(ctx.params.id)"      // "1"/"true"/"yes" → true
 }
 ```
 
@@ -37,16 +55,16 @@ https://api.example.com/user/:id
 
 ```json
 {
-  "id": "@params.id",
-  "name": "User @params.id",
-  "email": "user@params.id@example.com"
+  "id": "@number(ctx.params.id)",
+  "name": "User @ctx.params.id",
+  "email": "user@ctx.params.id@example.com"
 }
 ```
 
 匹配：
-- `https://api.example.com/user/123` → 返回 `id: "123"`
-- `https://api.example.com/user/456` → 返回 `id: "456"`
-- `https://api.example.com/user/abc` → 返回 `id: "abc"`
+- `https://api.example.com/user/123` → 返回 `id: 123`（数字）
+- `https://api.example.com/user/456` → 返回 `id: 456`（数字）
+- `https://api.example.com/user/abc` → 返回 `id: 0`（@number 转换失败时为 0）
 
 > **注意**：`:参数名` 会匹配除 `/` 外的任意字符。如果需要限制参数格式（如只匹配数字），请使用正则表达式（已弃用）或在响应中验证参数值。
 
@@ -62,9 +80,9 @@ https://api.example.com/api/:version/user/:action
 
 ```json
 {
-  "version": "@params.version",
-  "action": "@params.action",
-  "message": "API @params.version, action: @params.action"
+  "version": "@ctx.params.version",
+  "action": "@ctx.params.action",
+  "message": "API @ctx.params.version, action: @ctx.params.action"
 }
 ```
 
@@ -84,9 +102,9 @@ https://api.example.com/posts/:postId/comments/:commentId
 
 ```json
 {
-  "postId": "@params.postId",
-  "commentId": "@params.commentId",
-  "content": "Comment @params.commentId on post @params.postId"
+  "postId": "@number(ctx.params.postId)",
+  "commentId": "@number(ctx.params.commentId)",
+  "content": "Comment @ctx.params.commentId on post @ctx.params.postId"
 }
 ```
 
@@ -95,26 +113,36 @@ https://api.example.com/posts/:postId/comments/:commentId
 
 ### 响应中引用参数的语法
 
-在响应数据中引用参数时，有两种语法：
+在响应数据中引用参数时，有以下语法：
 
-**简单引用**：使用 `@params.参数名`
+**简单引用**：使用 `@ctx.params.参数名`（返回字符串）
 
 ```json
 {
-  "userId": "@params.id",
-  "name": "User @params.id"
+  "userId": "@ctx.params.id",
+  "name": "User @ctx.params.id"
 }
 ```
 
-**带后缀引用**：使用 `@{params.id}后缀`
+**类型转换引用**：使用 `@number(...)`、`@string(...)`、`@boolean(...)`
+
+```json
+{
+  "id": "@number(ctx.params.id)",        // 数字：123
+  "idStr": "@string(ctx.params.id)",     // 字符串："123"
+  "isActive": "@boolean(ctx.params.id)"  // 布尔：true/false
+}
+```
+
+**带后缀引用**：使用 `@{ctx.params.id}后缀`
 
 当参数值需要拼接后缀时使用，例如拼接文件扩展名、URL 路径等：
 
 ```json
 {
-  "avatarUrl": "https://cdn.example.com/avatars/@{params.id}.png",
-  "profileLink": "/users/@{params.id}/profile",
-  "fileName": "user_@{params.id}_data.json"
+  "avatarUrl": "https://cdn.example.com/avatars/@{ctx.params.id}.png",
+  "profileLink": "/users/@{ctx.params.id}/profile",
+  "fileName": "user_@{ctx.params.id}_data.json"
 }
 ```
 
@@ -136,11 +164,11 @@ https://api.example.com/posts/:postId/comments/:commentId
 
 ```json
 {
-  "userId": "@params.id",
+  "userId": "@number(ctx.params.id)",
   "userName": "@cname",
   "userEmail": "@email",
   "avatar": "@image('100x100', '@color', '@cname')",
-  "message": "User @params.id profile loaded"
+  "message": "User @ctx.params.id profile loaded"
 }
 ```
 
