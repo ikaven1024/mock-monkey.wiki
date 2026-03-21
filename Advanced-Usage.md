@@ -499,6 +499,7 @@ mockMonkey.add('https://api.example.com/users/:id', {
 - `context.method` - 请求方法（GET、POST 等）
 - `context.body` - 请求体
 - `context.params` - 从 URL 中提取的路径参数
+- `context.Mock` - Mock.js 实例，用于生成随机数据（包含 `mock` 方法和 `Random` 对象）
 
 ### 复杂逻辑示例
 
@@ -538,10 +539,9 @@ mockMonkey.addMethod('generateUsers', `
 方法返回的对象**不会**再次被处理，因此不能在返回值中使用 Mock.js 占位符或其他方法引用。如需动态数据，请在方法内部使用 Mock.js：
 
 ```javascript
-// ✅ 正确：在方法内部使用 Mock.js
+// ✅ 正确：使用 context.Mock
 mockMonkey.addMethod('getRandomUser', `
-  const Mock = window.Mock;
-  return Mock.mock({
+  return context.Mock.mock({
     id: '@natural(1, 1000)',
     name: '@name',
     email: '@email',
@@ -587,10 +587,9 @@ mockMonkey.addMethod('methodA', `
 ```javascript
 // ✅ 正确：返回完整对象
 mockMonkey.addMethod('getUserWithAddress', `
-  const Mock = window.Mock;
   return {
-    user: Mock.mock({ id: '@natural(1, 1000)', name: '@name' }),
-    address: Mock.mock({ city: '@city', country: '@country' })
+    user: context.Mock.mock({ id: '@natural(1, 1000)', name: '@name' }),
+    address: context.Mock.mock({ city: '@city', country: '@country' })
   };
 `);
 ```
