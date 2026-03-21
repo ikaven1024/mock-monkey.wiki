@@ -143,10 +143,10 @@ https://api.example.com/user/info
 
 ## 下一步
 
-掌握基础操作后，可以学习：
+掌握基础操作后，建议按以下顺序继续学习：
 
-- [规则语法](Rule-Syntax) - URL 匹配、响应数据格式、Mock.js 占位符
-- [高级用法](Advanced-Usage) - 自定义方法、组合技巧
-- [导入导出](Import-Export) - 规则备份与迁移
+1. [规则语法](Rule-Syntax) - 学习 URL 匹配和响应数据格式
+2. [高级用法](Advanced-Usage) - 了解自定义方法等高级功能
+3. [导入导出](Import-Export) - 学习规则备份与迁移
 
 > **提示**：需要了解 Mock.js 占位符语法？请查看 [规则语法](Rule-Syntax#mock-js-占位符) 或参考 [Mock.js 官方文档](https://github.com/nuysoft/Mock)。

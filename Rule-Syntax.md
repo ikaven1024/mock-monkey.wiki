@@ -609,8 +609,8 @@ https://api.example.com/posts/:category
 
 ## 下一步
 
-- [基础用法](Basic-Usage) - 规则的基本操作
 - [高级用法](Advanced-Usage) - 自定义方法、组合技巧
+- [导入导出](Import-Export) - 规则备份与迁移
 - [全局 API](Global-API) - 控制台 API 参考
 
 > **提示**：Mock.js 占位符完整语法请参考 [Mock.js 官方文档](https://github.com/nuysoft/Mock)。
