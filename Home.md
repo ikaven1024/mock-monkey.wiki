@@ -39,6 +39,7 @@ https://github.com/user-attachments/assets/05e7731b-b686-4bdc-9c71-835076ae51c4
 - [安装指南](Installation) - 详细的安装步骤
 - [快速开始](Quick-Start) - 5分钟上手教程
 - [基础用法](Basic-Usage) - 规则的增删改查
-- [高级用法](Advanced-Usage) - 带参数 URL、延迟、状态码
+- [规则语法](Rule-Syntax) - URL 匹配、响应数据格式
+- [高级用法](Advanced-Usage) - 自定义方法、组合技巧
 - [导入导出](Import-Export) - 规则备份与迁移
 - [常见问题](FAQ) - 常见问题解答

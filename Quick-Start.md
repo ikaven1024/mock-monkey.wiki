@@ -165,7 +165,8 @@ mockMonkey.clear();
 恭喜你已经掌握了基础用法！接下来可以学习：
 
 - [基础用法](Basic-Usage) - 规则管理详解
-- [高级用法](Advanced-Usage) - 带参数 URL、延迟、状态码
+- [规则语法](Rule-Syntax) - URL 匹配、响应数据格式
+- [高级用法](Advanced-Usage) - 自定义方法、组合技巧
 
 ## 常见问题
 
