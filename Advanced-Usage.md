@@ -19,7 +19,7 @@
    - **名称**：方法名称（如 `getTimestamp`），在响应中使用 `@getTimestamp` 引用
    - **描述**（可选）：方法的用途说明
    - **代码**：JavaScript 函数体，如 `return Date.now();`
-5. 点击"添加"保存
+5. 点击"保存"
 
 **示例**：
 
